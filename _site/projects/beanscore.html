@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<meta name="theme-color" content="#000">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>BeanScore | SIMKO</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="BeanScore" />
+<meta name="author" content="Szymon Scherb" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="BeanScore - rate the cafés in your city. Dependency-free Node.js server, vanilla JS frontend and a JSON file as database - project write-up by SIMKO." />
+<meta name="twitter:description" property="og:description" content="BeanScore - rate the cafés in your city. Dependency-free Node.js server, vanilla JS frontend and a JSON file as database - project write-up by SIMKO." />
+<link rel="canonical" href="http://0.0.0.0:4000/projects/beanscore.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/projects/beanscore.html" />
+<meta property="og:site_name" content="SIMKO" />
+<meta property="og:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta name="twitter:title" content="BeanScore" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Szymon Scherb"},"description":"BeanScore - rate the cafés in your city. Dependency-free Node.js server, vanilla JS frontend and a JSON file as database - project write-up by SIMKO.","headline":"BeanScore","image":"http://0.0.0.0:4000/img/simko-logo-og.jpg","url":"http://0.0.0.0:4000/projects/beanscore.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <a href="/"><img src="/img/logo.svg" alt="SIMKO - home"></a>
+        <div class="header-text">
+            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
+            <p class="site-subtitle">aka SIMKO</p>
+        </div>
+    </div>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/resume.html">RESUME</a>
+        <a href="/projects.html" class="active">PROJECTS</a>
+        <a href="/contact.html">CONTACT</a>
+    </nav>
+</header>
+
+
+<main>
+<section>
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+    <h1 class="typewriter">BEANSCORE</h1>
+    <p>Rate the cafés in your city, one bean at a time.</p>
+
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+</section>
+
+<section>
+    <div class="project-card">
+        <h2>BeanScore - Café Rating</h2>
+        <ul class="tree">
+            <li>STATUS: RUNNING</li>
+            <li>STARTED: NOV 2026</li>
+        </ul>
+
+        <h3>[+] Short summary:</h3>
+<p>BeanScore is a small local web app for rating cafés. Every café gets 1 to 5 beans in four categories - coffee, vibe, service and value - and the leaderboard shows who brews it best. It's a Node.js server with zero dependencies, a vanilla JS frontend and a single JSON file as its database. It runs directly with Node or as a Docker container.</p>
+
+<h3>[+] Problem:</h3>
+<p>"Let's grab a coffee" - and then the same discussion every time: where was the flat white actually good, which place has space to sit, and which one was just overpriced? A single star rating doesn't answer that. A café can have great coffee and a terrible vibe.</p>
+
+<h3>[+] Solution:</h3>
+<p>The stack:</p>
+<ul class="tree">
+    <li>Node.js server  - JSON API + static files, no npm install needed</li>
+    <li>Vanilla JS      - frontend without a framework or build step</li>
+    <li>db.json         - the whole database, written atomically</li>
+    <li>node:test       - API test suite, 20 tests in about a second</li>
+    <li>Taskfile        - start, stop, logs, backup, docker:up / docker:down</li>
+    <li>Docker          - node:22-alpine, runs as non-root, with a healthcheck</li>
+</ul>
+<p>What it can do:</p>
+<ul class="tree">
+    <li>Cafés with address, price level, opening hours, tags and a map link</li>
+    <li>Ratings in four categories, one review per person and café</li>
+    <li>Leaderboard with rank, category bars, search, filters and sorting</li>
+    <li>Photos per café - shrunk in the browser before upload</li>
+    <li>Personal "want to try" list and a city switch per browser</li>
+    <li>Safe deleting: undo button and a 30-day trash</li>
+    <li>CSV export of cafés and reviews</li>
+    <li>Four styles: Neon Grid, Espresso, Latte - and Terminal, of course</li>
+</ul>
+
+<h3>[+] Security:</h3>
+<ul class="tree">
+    <li>Name + PIN sign-in before rating; a name is protected once claimed</li>
+    <li>PINs stored as salted scrypt hashes, compared in constant time</li>
+    <li>5 wrong PINs lock a name for 30 seconds</li>
+    <li>Only the person who added a café can delete it</li>
+    <li>No third parties: fonts are bundled, nothing loads from the internet</li>
+</ul>
+
+<h3>[+] Status:</h3>
+<p>Freshly started and still brewing. It's the sibling of <a href="/projects/pizza-rating.html">Cheesy Critics</a>: same idea, but for coffee. This time it uses Node instead of Go, and multi-category ratings instead of a single score.</p>
+
+
+        <div class="row end">
+            <a class="button" href="https://github.com/S-I-M-K-O/BeanScore" target="_blank" rel="noopener">[ OPEN REPO ]</a>
+            <a class="button" href="/projects.html">&lt; BACK TO PROJECTS</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
+</footer>
+
+</body>
+</html>

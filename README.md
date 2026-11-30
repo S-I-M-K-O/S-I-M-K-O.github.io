@@ -1,83 +1,114 @@
 # SIMKO — Personal DevSecOps Website
 
-Personal website and digital command center of Szymon Scherb (aka SIMKO), a DevSecOps engineer. Built as a static, dependency-free site with a hacker/terminal aesthetic (black + green).
+Personal website and digital command center of Szymon Scherb (aka SIMKO), a DevSecOps engineer. A static site with a hacker/terminal aesthetic (black + green), built with Jekyll — which GitHub Pages runs natively, so there is no build pipeline to maintain.
+
+Live: <https://s-i-m-k-o.github.io/>
 
 ## Features
 
-- **Static & lightweight** — plain HTML + CSS, no frameworks, no build step, no JavaScript.
-- **Hacker style** — monospace font, green-on-black, ASCII dividers, CRT scanline overlay, blinking terminal cursor.
+- **Static & lightweight** — HTML + CSS, no frontend framework, no JavaScript.
+- **Hacker style** — monospace font, green-on-black, ASCII dividers and trees, CRT scanline overlay, blinking terminal cursor.
 - **Mobile readable** — responsive layout so the site stays readable on phones.
-- **Individual project pages** — `projects.html` is a hub that links to one HTML file per project. Shared projects are listed newest-first (ongoing projects on top) and each entry shows its date via an `<i>` label.
-- **SEO / sharing ready** — each page has a meta description, Open Graph tags, an absolute `og:url` + `og:image` (to `img/simko-logo-og.jpg`), a `<link rel="canonical">`, and a `theme-color`.
-- **Custom 404** — `404.html` with a geeky "SEGMENTATION FAULT" message.
+- **Single source of truth** — header, nav, footer and `<head>` live in one layout. Project lists on Home and Projects are generated from the project pages' front matter.
+- **SEO / sharing ready** — `jekyll-seo-tag` generates title, description, canonical and Open Graph / Twitter tags; `jekyll-sitemap` generates `sitemap.xml`.
+- **Custom 404** — `404.html` with a geeky "SEGMENTATION FAULT" message; works on nested URLs too (root-relative asset paths).
+- **CI** — every push builds the site and runs `html-proofer` (images, internal links).
 
 ## Project structure
 
 ```
 .
-├── index.html                     # Home / hub page
-├── resume.html                    # Resume (work experience, certificates, education)
-├── projects.html                  # Projects overview — only links to project pages
-├── contact.html                   # Contact page — email reference + GitHub link
+├── _config.yml                    # Site settings, plugins, front matter defaults
+├── _layouts/
+│   ├── default.html               # <head>, header, intro block (h1), footer
+│   └── project.html               # Project card: status tree, repo + back buttons
+├── _includes/
+│   ├── header.html                # Logo + nav (active link derived from `nav`)
+│   └── project-list.html          # Generated project list (running first, then newest)
+├── index.html                     # Home
+├── resume.html                    # Resume
+├── projects.html                  # Projects overview
+├── contact.html                   # Contact
 ├── 404.html                       # Custom 404 page
-├── robots.txt                     # Crawler rules (points to sitemap.xml)
-├── sitemap.xml                    # Sitemap for the GitHub Pages site
-├── style.css                      # Global stylesheet
-├── img/                           # Images (logo.svg, simko-logo-og.jpg, simko-logo.png source)
 ├── projects/                      # One HTML file per project
-│   ├── kubernetes-hetzner-cluster.html
-│   ├── ai-home-integration.html
-│   ├── smart-home-iot.html
-│   ├── pizza-rating.html
-│   └── bt-chatbot.html
-└── README.md
+├── robots.txt                     # Crawler rules (points to the generated sitemap)
+├── style.css                      # Global stylesheet
+├── img/                           # logo.svg, simko-logo-og.jpg (simko-logo.png = source, not deployed)
+├── Gemfile                        # github-pages + html-proofer (local preview / CI)
+├── compose.yaml                   # Local preview via Docker
+└── .github/workflows/check.yml    # Build + html-proofer
 ```
 
 ## Running locally
 
-No dependencies, no build step. Just serve the directory:
+With Docker (no local Ruby needed):
 
 ```bash
-# Python
-python3 -m http.server 8000
-
-# or any static file server of your choice
+docker compose up
 ```
 
-Then open <http://localhost:8000> in your browser.
+Then open <http://localhost:4000>. The page reloads automatically when you save a file.
 
-> **Note:** the site is published on GitHub Pages, so `sitemap.xml`, `robots.txt` and every `canonical`/`og:` URL point to the base URL `https://s-i-m-k-o.github.io/web-app/`. If you move the site to a custom domain, update that base URL everywhere and keep `og:image` pointing at an absolute URL.
+With a local Ruby 3.x instead: `bundle install && bundle exec jekyll serve --livereload`.
+
+To run the same check as CI:
+
+```bash
+docker compose run --rm site sh -c "bundle exec jekyll build && bundle exec htmlproofer ./_site --disable-external --ignore-urls '/localhost/'"
+```
+
+> The site URL is set once in `_config.yml` (`url: https://s-i-m-k-o.github.io`). If you move to a custom domain, change it there (and in `robots.txt`).
+
+## Page front matter
+
+Every page starts with YAML front matter. The layout renders the intro section from it:
+
+| Key             | Used for                                                                 |
+|-----------------|--------------------------------------------------------------------------|
+| `title`         | Browser tab / search result title (`<title> \| SIMKO`), default `<h1>`   |
+| `description`   | Meta + Open Graph description                                            |
+| `heading`       | `<h1>` text, if it should differ from `title`                            |
+| `intro`         | HTML shown under the `<h1>`                                              |
+| `prompt`        | Optional yellow `$ command` line above the `<h1>`                        |
+| `nav`           | Which nav item is highlighted (`home`, `resume`, `projects`, `contact`)  |
+| `no_typewriter` | `true` disables the typing animation on the `<h1>`                       |
 
 ## Adding a new project
 
-1. **Create the project page** — copy any existing project page (e.g. `projects/smart-home-iot.html`) and replace the title, summary and details. Keep the same `<header>`/`<nav>`/`<footer>` so navigation stays consistent. Remember that files inside `projects/` use `../` prefixed relative paths (e.g. `../style.css`, `../index.html`).
-2. **Link it in the hub** — add a `<li class="project-item">` entry in `projects.html`. Keep the list sorted **newest first** (ongoing projects at the top) and append the date as an `<i>` label, e.g. `<i>(JAN 2026 · RUNNING)</i>`.
-3. **Optional: link it on the home page** — add an entry to the "LATEST PROJECTS" list in `index.html` in the same order.
-4. **Add it to `sitemap.xml`** — add a `<url>` entry with `lastmod`, `changefreq` and `priority`.
-5. **Add the project page to `projects/` listing** — make sure the `<h1>` in the content is the page title (one `<h1>` per page).
+Create **one file** in `projects/`, e.g. `projects/my-thing.html`:
+
+```html
+---
+title: My Thing
+description: One-line summary - project write-up by SIMKO.
+status: DONE            # RUNNING projects are listed first
+started: 2026-12-01     # shown as "DEC 2026" in lists, used for sorting
+last_modified_at: 2026-12-01   # optional, "LAST UPDATE" + sitemap lastmod
+repo: https://github.com/S-I-M-K-O/my-thing   # optional, adds [ OPEN REPO ]
+intro: |
+  <p>Short tagline.</p>
+---
+<h3>[+] Short summary:</h3>
+<p>...</p>
+```
+
+Optional: `list_title` (name in project lists), `card_title` (card `<h2>`), `heading` (`<h1>`).
+It appears automatically on Projects, on Home (latest 3) and in the sitemap.
 
 ## Coding conventions
 
 - Styling lives exclusively in `style.css`; do not add inline styles or `<style>` blocks.
-- Use the existing utility classes: `.button`, `.row`, `.row.end`, `.project-list`, `.project-item`, `.project-card`, `.ascii-divider`, `.prompt`, `.ok`.
-- **Exactly one `<h1>` per page** for the page title (usually the `.typewriter` intro heading). The site name in the header is a non-heading `<p class="site-title">` + `<p class="site-subtitle">`; use `<h2>`/`<h3>` for section/subsection headings.
-- Mark the active page in the header nav with `class="active"` **and** `aria-current="page"` on the matching link.
-- ASCII dividers are `<p class="ascii-divider">` elements, not `<div>`s.
-- Each page head should carry `<link rel="canonical">`, `<meta name="theme-color" content="#000">`, a `description`, and matching `og:` tags (with absolute `og:url`/`og:image`).
+- Use the existing classes: `.button`, `.row`, `.row.end`, `.project-list`, `.project-item`, `.project-card`, `.ascii-divider`, `.prompt`, `.ok`, `.tree`.
+- Use root-relative links through `relative_url`, e.g. `{{ '/resume.html' | relative_url }}`, never `../` paths.
+- No `<br>` for vertical spacing — paragraphs and headings carry their own margins.
+- ASCII trees are `<ul class="tree">`; the branches are drawn by CSS so screen readers read a clean list. `li.label` renders `│TEXT`, `li.gap` an empty `│`, `li.d2`/`li.d3` deeper branches; the last item becomes `└─` automatically.
+- Exactly one `<h1>` per page (rendered by the layout); use `<h2>`/`<h3>` inside the content.
 - Keep text content in the tone of the site: short, technical, slightly geeky.
-- All pages use `lang="en"`.
 
-## Contributing
+## Feedback
 
-Contributions to this site are welcome. To contribute:
-
-1. Fork the repository and create a dedicated branch.
-2. Follow the coding conventions above.
-3. Test locally (see "Running locally") at desktop and mobile widths.
-4. Open a pull request with a clear description of the change.
-
-Bug reports and feature requests can be raised via the issue tracker of this repository, or by getting in touch via the [contact page](contact.html) (`contact.html`), which also links my GitHub profile.
+Found a typo or a broken link? Open an issue in this repository or get in touch via the [contact page](https://s-i-m-k-o.github.io/contact.html).
 
 ## License
 
-&copy; 2026 SIMKO. All rights reserved.
+Code and content &copy; 2026 SIMKO. All rights reserved.

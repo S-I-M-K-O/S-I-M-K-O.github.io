@@ -1,58 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 | NOT FOUND</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="img/logo.svg">
-    <link rel="canonical" href="https://s-i-m-k-o.github.io/web-app/404.html">
-    <meta name="theme-color" content="#000">
-    <meta name="description" content="404 - page not found.">
-    <meta property="og:title" content="<SZYMON_SCHERB/> - 404">
-    <meta property="og:description" content="404 - page not found.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://s-i-m-k-o.github.io/web-app/404.html">
-    <meta property="og:image" content="https://s-i-m-k-o.github.io/web-app/img/simko-logo-og.jpg">
-</head>
-<body>
-<header>
-    <div class="header-left">
-        <a href="index.html"><img src="img/logo.svg" alt="Logo"></a>
-        <div class="header-text">
-            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
-            <p class="site-subtitle">aka SIMKO</p>
-        </div>
-    </div>
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="resume.html">RESUME</a>
-        <a href="projects.html">PROJECTS</a>
-        <a href="contact.html">CONTACT</a>
-    </nav>
-</header>
-
+---
+title: 404 - Not Found
+description: 404 - page not found.
+permalink: /404.html
+sitemap: false
+no_typewriter: true
+heading: SEGMENTATION FAULT - 404
+prompt: $ ls ./requested/page
+intro: |
+  <p>Segmentation fault (core dumped)<br>
+  The page you were looking for does not exist, was moved, or never was born.</p>
+---
 <section>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-    <p class="prompt">$ ls ./requested/page</p>
-    <h1 id="welcome-text">SEGMENTATION FAULT - 404</h1>
-    <p>Segmentation fault (core dumped)<br>
-    The page you were looking for does not exist, was moved, or never was born.</p>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
+    <ul class="tree">
+        <li class="label">where you could go instead:</li>
+        <li><a href="{{ '/' | relative_url }}">[ HOME ]</a></li>
+        <li><a href="{{ '/resume.html' | relative_url }}">[ RESUME ]</a></li>
+        <li><a href="{{ '/projects.html' | relative_url }}">[ PROJECTS ]</a></li>
+    </ul>
 </section>
-<br>
-
-<section>
-    <p>┬</p>
-    <p>│ where you could go instead:</p>
-    <p>├─ <a href="index.html">[ HOME ]</a></p>
-    <p>├─ <a href="resume.html">[ RESUME ]</a></p>
-    <p>└─ <a href="projects.html">[ PROJECTS ]</a></p>
-</section>
-
-<footer>
-    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
-</footer>
-
-</body>
-</html>

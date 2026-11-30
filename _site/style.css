@@ -1,0 +1,499 @@
+/* === GLOBAL RESET === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+/* === BODY === */
+body {
+    background-color: #000;
+    color: #00ff66;
+    font-family: monospace, monospace;
+    padding-top: 70px; /* space for fixed header */
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* keep long words, URLs and emails from overflowing the viewport */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+p, a, h1, h2, h3, h5, li, span {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* never let a graphic blow past the narrowest screens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* paragraphs carry their own spacing - no <br> spacers in the markup */
+p {
+    margin: 0 0 1rem 0;
+}
+
+code {
+    font-family: inherit;
+    color: #ffff66;
+}
+
+/* Geeky touch: green text selection */
+::selection {
+    background: #00ff66;
+    color: #000;
+}
+
+/* Subtle CRT scanline overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 102, 0.028) 0,
+        rgba(0, 255, 102, 0.028) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+/* === HEADER === */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #00ff66;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000;
+    z-index: 1000;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.header-left img {
+    height: 55px;
+    width: auto;
+    color: #00ff66;
+}
+
+.header-left a:hover img {
+    filter: drop-shadow(0 0 6px rgba(0, 255, 102, 0.7));
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.site-title {
+    margin: 0;
+    font-size: 1.2rem;
+    text-shadow: 0 0 6px rgba(0, 255, 102, 0.5);
+}
+.site-subtitle {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #00cc55;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 0;
+}
+nav a {
+    color: #00ff66;
+    margin-left: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+nav a:hover,
+nav a:focus {
+    color: #ffff66;
+    text-shadow: 0 0 8px #ffff66;
+}
+nav a.active {
+    text-decoration: underline;
+}
+
+/* Typing effect with blinking cursor.
+   max-width grows to the section width, but the heading is only as wide as its
+   text, so the cursor stops right after the last character and every heading
+   types at the same speed regardless of its length. */
+.typewriter {
+    overflow: hidden;
+    border-right: .15em solid #00ff66;
+    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
+    animation: typing 4s steps(60, end), blink-caret .75s step-end infinite;
+}
+@keyframes typing {
+    from { max-width: 0 }
+    to { max-width: 100% }
+}
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ff66; }
+}
+
+/* === SECTIONS === */
+section {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 1rem;
+}
+
+h1, h2 {
+    text-shadow: 0 0 6px rgba(0, 255, 102, 0.55);
+}
+
+section > h1,
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.ascii-divider {
+    color: #00cc55;
+    margin: 1rem 0;
+    font-weight: bold;
+    /* long ASCII lines must never force the page wider than the viewport */
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* === TERMINAL FLAIR === */
+.prompt {
+    color: #ffff66;
+    margin: 0 0 0.6rem 0;
+}
+.prompt::after {
+    content: "\2588";
+    color: #00ff66;
+    margin-left: 0.25em;
+    animation: blink-caret 0.75s step-end infinite;
+}
+.ok {
+    color: #00cc55;
+    margin-right: 0.4em;
+}
+
+/* === ASCII TREE ===
+   <ul class="tree"> draws the ┬ ├─ └─ branches in CSS, so screen readers
+   read a plain list instead of box-drawing characters.
+   li.label = "│TEXT" line, li.gap = empty "│" spacer, li.d2 / li.d3 = deeper branch. */
+.tree {
+    list-style: none;
+    margin: 0 0 1rem 0;
+    padding: 0;
+}
+.tree::before {
+    content: "┬";
+    content: "┬" / "";
+    display: block;
+}
+.tree li {
+    white-space: pre-wrap;
+}
+.tree li::before {
+    content: "├─ ";
+    content: "├─ " / "";
+}
+.tree li.d2::before {
+    content: "├── ";
+    content: "├── " / "";
+}
+.tree li.d3::before {
+    content: "├─── ";
+    content: "├─── " / "";
+}
+.tree li:last-child::before {
+    content: "└─ ";
+    content: "└─ " / "";
+}
+.tree li.d2:last-child::before {
+    content: "└── ";
+    content: "└── " / "";
+}
+.tree li.d3:last-child::before {
+    content: "└─── ";
+    content: "└─── " / "";
+}
+.tree li.label::before,
+.tree li.gap::before {
+    content: "│";
+    content: "│" / "";
+}
+.tree li .button {
+    margin-top: 0.3rem;
+}
+
+/* === LAYOUT HELPERS === */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+.row.end {
+    justify-content: flex-end;
+}
+
+/* === PROJECT LIST === */
+.project-card {
+    max-width: 760px;
+    padding: 1rem;
+    border: 1px dashed #00ff66;
+    background: rgba(0, 255, 102, 0.04);
+}
+.project-card h2 {
+    font-size: 1.4rem;
+}
+.project-card h3 {
+    font-size: 1rem;
+    margin: 1.5rem 0 0.75rem 0;
+}
+.project-card .row {
+    margin-top: 1.5rem;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    list-style: none;
+    padding: 0;
+}
+.project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px dotted #00ff66;
+    padding-bottom: 0.5rem;
+}
+.project-item span {
+    flex: 1;
+}
+.project-item i {
+    font-style: normal;
+    color: #00cc55;
+    font-size: 0.85em;
+}
+.project-item .button {
+    min-width: 100px;
+    text-align: center;
+}
+
+/* === RESUME === */
+section.resume {
+    max-width: 1024px;
+    padding: 1rem 1.5rem;
+    border: 1px dashed #00ff66;
+    background: rgba(0, 255, 102, 0.04);
+}
+.resume h2 {
+    margin: 0 0 1.2rem 0;
+    font-size: 1.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dotted #00ff66;
+}
+.resume h3 {
+    margin: 1.8rem 0 0.9rem 0;
+}
+.resume .tree {
+    line-height: 1.7;
+}
+
+/* === BUTTONS === */
+.button {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    background: transparent;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.button:hover,
+.button:focus {
+    border-color: #ffff66;
+    color: #ffff66;
+    text-shadow: 0 0 8px #ffff66;
+    box-shadow: 0 0 10px rgba(255, 255, 102, 0.25);
+}
+
+/* keyboard navigation must always have a visible focus ring */
+:focus-visible {
+    outline: 2px solid #ffff66;
+    outline-offset: 2px;
+}
+
+/* === FOOTER === */
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 1rem 2rem;
+    border-top: 1px solid #00ff66;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    background-color: #000;
+}
+footer p {
+    margin: 0;
+}
+
+/* === RESPONSIVE / MOBILE (readable mode) === */
+@media (max-width: 700px) {
+    body {
+        padding-top: 110px; /* space for stacked header */
+    }
+
+    header {
+        padding: 0.4rem 0.75rem;
+        flex-direction: column;
+    }
+
+    .header-left {
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+    }
+    .header-left img {
+        height: 38px;
+        flex-shrink: 0;
+    }
+    .header-text {
+        min-width: 0;
+    }
+    .site-title {
+        font-size: 1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .site-subtitle {
+        font-size: 0.7rem;
+    }
+
+    nav {
+        margin-top: 0.3rem;
+        justify-content: center;
+        width: 100%;
+    }
+    nav a {
+        margin: 0.3rem 0.35rem;
+        padding: 0.4rem 0.5rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .button {
+        padding: 0.75rem 1rem;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    section > h1,
+    h2 {
+        font-size: 1.15rem;
+    }
+
+    section {
+        margin: 1.75rem auto;
+        padding: 0.75rem 1rem;
+        width: 100%;
+    }
+
+    /* keep ascii lines from causing horizontal scroll */
+    .ascii-divider {
+        font-size: 0.7rem;
+    }
+
+    /* stop fixed-width typing, let text wrap */
+    .typewriter {
+        animation: none;
+        white-space: normal;
+        border-right: none;
+    }
+
+    .row .button,
+    .project-item .button {
+        min-width: 0;
+    }
+    .row.end {
+        justify-content: flex-start;
+    }
+
+    .project-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .project-item .button {
+        align-self: flex-end;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 0.2rem;
+        text-align: center;
+    }
+}
+
+/* very narrow phones: tighten header and dividers even more */
+@media (max-width: 480px) {
+    nav a {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.4rem;
+        margin: 0.25rem 0.2rem;
+    }
+    .site-title {
+        font-size: 0.9rem;
+    }
+    .header-left img {
+        height: 32px;
+    }
+    .ascii-divider {
+        font-size: 0.55rem;
+    }
+}
+
+/* === ACCESSIBILITY: reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+    .typewriter,
+    .prompt::after {
+        animation: none !important;
+    }
+    .typewriter {
+        border-right: none;
+        white-space: normal;
+        width: 100%;
+    }
+}

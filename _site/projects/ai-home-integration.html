@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<meta name="theme-color" content="#000">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Private AI Home Integration | SIMKO</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Private AI Home Integration" />
+<meta name="author" content="Szymon Scherb" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Private, self-hosted AI stack for the home lab - local inference, remote access via WireGuard - project write-up by SIMKO." />
+<meta name="twitter:description" property="og:description" content="Private, self-hosted AI stack for the home lab - local inference, remote access via WireGuard - project write-up by SIMKO." />
+<link rel="canonical" href="http://0.0.0.0:4000/projects/ai-home-integration.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/projects/ai-home-integration.html" />
+<meta property="og:site_name" content="SIMKO" />
+<meta property="og:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta name="twitter:title" content="Private AI Home Integration" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Szymon Scherb"},"dateModified":"2026-01-01T00:00:00+00:00","description":"Private, self-hosted AI stack for the home lab - local inference, remote access via WireGuard - project write-up by SIMKO.","headline":"Private AI Home Integration","image":"http://0.0.0.0:4000/img/simko-logo-og.jpg","url":"http://0.0.0.0:4000/projects/ai-home-integration.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <a href="/"><img src="/img/logo.svg" alt="SIMKO - home"></a>
+        <div class="header-text">
+            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
+            <p class="site-subtitle">aka SIMKO</p>
+        </div>
+    </div>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/resume.html">RESUME</a>
+        <a href="/projects.html" class="active">PROJECTS</a>
+        <a href="/contact.html">CONTACT</a>
+    </nav>
+</header>
+
+
+<main>
+<section>
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+    <h1 class="typewriter">PRIVATE AI HOME INTEGRATION</h1>
+    <p>Self-hosted, private AI at home.</p>
+
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+</section>
+
+<section>
+    <div class="project-card">
+        <h2>Private AI Home Integration</h2>
+        <ul class="tree">
+            <li>STATUS: DONE</li>
+            <li>STARTED: JAN 2026</li>
+        </ul>
+
+        <h3>[+] Short summary:</h3>
+<p>A private, self-hosted AI stack for the home lab. All inference runs on own hardware, no data leaves the house, and the whole thing is reachable from anywhere through a WireGuard tunnel.</p>
+
+<h3>[+] Problem:</h3>
+<p>Using the big cloud AI services is easy, but you pay with your data and a monthly subscription. Prompts and context go to somebody else's servers, get stored, and get used for training. For a DevSecOps guy that's like leaving your SSH key in a public gist - it works, but it feels wrong.</p>
+<p>I wanted an assistant that I can also feed home automation data and personal context into, without any third party being able to read along.</p>
+
+<h3>[+] Solution:</h3>
+<p>Self-hosting on a small GPU node (NVIDIA RTX, ~8 GB VRAM) in the rack. This is what the stack looks like:</p>
+<ul class="tree">
+    <li>ollama                  - local model runtime</li>
+    <li>open-webui              - chat UI with user management</li>
+    <li>llama.cpp               - low-level inference backend</li>
+    <li>Tailscale               - zero-config WireGuard for remote access</li>
+    <li>sematext / loki server  - prompt + system logging</li>
+    <li>docker compose          - everything wrapped in containers</li>
+</ul>
+<p>Every container sits behind a reverse proxy, and ssh-style key auth + SSRF hardening are in place so the web UI can never be abused as a proxy into the lab.</p>
+
+<h3>[+] Lessons learned:</h3>
+<p>The model matters more than the coolest UI. A quantized 7B parameter model runs fine on this hardware and covers 90% of the use cases like summarization and home automation callouts. Running the same model on CPU is technically possible but painfully slow.</p>
+<p>What I would build differently next time: a proper RAG pipeline on top, so the assistant can actually query the smart home state instead of just chatting.</p>
+
+
+        <div class="row end">
+            <a class="button" href="/projects.html">&lt; BACK TO PROJECTS</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
+</footer>
+
+</body>
+</html>

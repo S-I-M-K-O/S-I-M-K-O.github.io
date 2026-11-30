@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://s-i-m-k-o.github.io/web-app/sitemap.xml
+Sitemap: https://s-i-m-k-o.github.io/sitemap.xml

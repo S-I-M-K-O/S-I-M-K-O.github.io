@@ -1,89 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMART HOME IOT SYSTEM | PROJECTS</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/x-icon" href="../img/logo.svg">
-    <link rel="canonical" href="https://s-i-m-k-o.github.io/web-app/projects/smart-home-iot.html">
-    <meta name="theme-color" content="#000">
-    <meta name="description" content="Self-built, local-first smart home IoT system with MQTT, ESP32 and Home Assistant - project write-up by SIMKO.">
-    <meta property="og:title" content="Smart Home IoT System - SIMKO">
-    <meta property="og:description" content="Self-built, local-first smart home IoT system with MQTT, ESP32 and Home Assistant - project write-up by SIMKO.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://s-i-m-k-o.github.io/web-app/projects/smart-home-iot.html">
-    <meta property="og:image" content="https://s-i-m-k-o.github.io/web-app/img/simko-logo-og.jpg">
-</head>
-<body>
-<header>
-    <div class="header-left">
-        <a href="../index.html"><img src="../img/logo.svg" alt="Logo"></a>
-        <div class="header-text">
-            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
-            <p class="site-subtitle">aka SIMKO</p>
-        </div>
-    </div>
-    <nav>
-        <a href="../index.html">HOME</a>
-        <a href="../resume.html">RESUME</a>
-        <a href="../projects.html" class="active" aria-current="page">PROJECTS</a>
-        <a href="../contact.html">CONTACT</a>
-    </nav>
-</header>
+---
+title: Smart Home IoT System
+description: Self-built, local-first smart home IoT system with MQTT, ESP32 and Home Assistant - project write-up by SIMKO.
+status: DONE
+started: 2025-12-01
+last_modified_at: 2025-12-01
+intro: |
+  <p>IoT, the geeky way.</p>
+---
+<h3>[+] Short summary:</h3>
+<p>A self-built IoT system for the home. Sensors, actuators and automations fully under my control - local-first, no vendor cloud accounts, no guessing what happens to my data.</p>
 
-<section>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-    <h1 class="typewriter" id="welcome-text">SMART HOME IOT SYSTEM</h1>
-    <p>IoT, the geeky way.<br></p>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-</section>
-<br>
+<h3>[+] Problem:</h3>
+<p>Most smart home gadgets only work through their vendor app and their cloud. If the vendor dies or the internet is down, a "smart" light becomes a dumb light. And all the data about my daily life flows through third-party services.</p>
 
-<section>
-    <div class="project-card">
-        <h2>Smart Home IoT System</h2>
-        <br>
-        <p>┬</p>
-        <p>| STATUS: DONE </p>
-        <p>| LAST UPDATE: DEC 2025 </p>
-        <p>┴</p>
-        <br>
-        <p>[+] Short summary:</p>
-        <br>
-        <p>A self-built IoT system for the home. Sensors, actuators and automations fully under my control - local-first, no vendor cloud accounts, no guessing what happens to my data.</p>
-        <br>
-        <p>[+] Problem:</p>
-        <br>
-        <p>Most smart home gadgets only work through their vendor app and their cloud. If the vendor dies or the internet is down, a "smart" light becomes a dumb light. And all the data about my daily life flows through third-party services.</p>
-        <br>
-        <p>[+] Solution:</p>
-        <br>
-        <p>The whole system runs on local hardware with standard protocols. Components:</p>
-        <p>┬</p>
-        <p>├─ Home Assistant   - central automation engine</p>
-        <p>├─ Mosquitto MQTT   - message broker for all devices</p>
-        <p>├─ ESP32 nodes      - sensor boards (temp, humidity, presence)</p>
-        <p>├─ Zigbee2MQTT      - bridge for Zigbee sensors and switches</p>
-        <p>├─ Node-RED         - automation flows</p>
-        <p>└─ Grafana + Influx - time-series data and dashboards</p>
-        <br>
-        <p>Everything is containerized on a small server in the rack and YAML-defined, so the whole config lives in git. A broken thing just gets restored from git instead of being clicked back together.</p>
-        <br>
-        <p>[+] Lessons learned:</p>
-        <br>
-        <p>MQTT as the single message bus pays off. Adding a new device is just a topic and a node - no vendor lock-in. The biggest gotcha was Zigbee interference with WiFi (2.4 GHz), solved by splitting the channels.</p>
-        <p>Hardware-side: ESP32 boards are cheap and reliable enough for a hobby setup. Blackouts can awake them in a weird state, so every node re-registers itself on boot instead of assuming a stable world.</p>
-        <br>
-        <div class="row end">
-            <a class="button" href="../projects.html">&lt; BACK TO PROJECTS</a>
-        </div>
-    </div>
-</section>
+<h3>[+] Solution:</h3>
+<p>The whole system runs on local hardware with standard protocols. Components:</p>
+<ul class="tree">
+    <li>Home Assistant   - central automation engine</li>
+    <li>Mosquitto MQTT   - message broker for all devices</li>
+    <li>ESP32 nodes      - sensor boards (temp, humidity, presence)</li>
+    <li>Zigbee2MQTT      - bridge for Zigbee sensors and switches</li>
+    <li>Node-RED         - automation flows</li>
+    <li>Grafana + Influx - time-series data and dashboards</li>
+</ul>
+<p>Everything is containerized on a small server in the rack and YAML-defined, so the whole config lives in git. A broken thing just gets restored from git instead of being clicked back together.</p>
 
-<footer>
-    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
-</footer>
-
-</body>
-</html>
+<h3>[+] Lessons learned:</h3>
+<p>MQTT as the single message bus pays off. Adding a new device is just a topic and a node - no vendor lock-in. The biggest gotcha was Zigbee interference with WiFi (2.4 GHz), solved by splitting the channels.</p>
+<p>Hardware-side: ESP32 boards are cheap and reliable enough for a hobby setup. Blackouts can wake them up in a weird state, so every node re-registers itself on boot instead of assuming a stable world.</p>

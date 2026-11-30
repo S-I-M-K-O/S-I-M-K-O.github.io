@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section>
+    <div class="project-card">
+        <h2>{{ page.card_title | default: page.title }}</h2>
+        <ul class="tree">
+            <li>STATUS: {{ page.status }}</li>
+            {%- if page.started %}
+            <li>STARTED: {{ page.started | date: "%b %Y" | upcase }}</li>
+            {%- endif %}
+            {%- if page.last_modified_at and page.last_modified_at != page.started %}
+            <li>LAST UPDATE: {{ page.last_modified_at | date: "%b %Y" | upcase }}</li>
+            {%- endif %}
+        </ul>
+
+        {{ content }}
+
+        <div class="row end">
+            {%- if page.repo %}
+            <a class="button" href="{{ page.repo }}" target="_blank" rel="noopener">[ OPEN REPO ]</a>
+            {%- endif %}
+            <a class="button" href="{{ '/projects.html' | relative_url }}">&lt; BACK TO PROJECTS</a>
+        </div>
+    </div>
+</section>

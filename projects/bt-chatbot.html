@@ -1,88 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HERMES VOICE ASSISTANT | PROJECTS</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/x-icon" href="../img/logo.svg">
-    <link rel="canonical" href="https://s-i-m-k-o.github.io/web-app/projects/bt-chatbot.html">
-    <meta name="theme-color" content="#000">
-    <meta name="description" content="BT-CHATBOT - fully local, voice-activated AI chatbot with wake word, animated visor eye, Ollama and Piper TTS - project write-up by SIMKO.">
-    <meta property="og:title" content="HERMES Voice Assistant (BT-CHATBOT) - SIMKO">
-    <meta property="og:description" content="BT-CHATBOT - fully local, voice-activated AI chatbot with wake word, animated visor eye, Ollama and Piper TTS - project write-up by SIMKO.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://s-i-m-k-o.github.io/web-app/projects/bt-chatbot.html">
-    <meta property="og:image" content="https://s-i-m-k-o.github.io/web-app/img/simko-logo-og.jpg">
-</head>
-<body>
-<header>
-    <div class="header-left">
-        <a href="../index.html"><img src="../img/logo.svg" alt="Logo"></a>
-        <div class="header-text">
-            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
-            <p class="site-subtitle">aka SIMKO</p>
-        </div>
-    </div>
-    <nav>
-        <a href="../index.html">HOME</a>
-        <a href="../resume.html">RESUME</a>
-        <a href="../projects.html" class="active" aria-current="page">PROJECTS</a>
-        <a href="../contact.html">CONTACT</a>
-    </nav>
-</header>
+---
+title: HERMES Voice Assistant
+list_title: HERMES Voice Assistant (BT-CHATBOT)
+card_title: BT-CHATBOT - HERMES Voice Assistant
+description: HERMES (BT-CHATBOT) - self-hosted voice assistant in Go with local Ollama, Piper voices, voice ID, memory, reminders and Home Assistant - project write-up by SIMKO.
+status: RUNNING
+started: 2026-08-10
+last_modified_at: 2026-11-18
+repo: https://github.com/S-I-M-K-O/BT-CHATBOT
+intro: |
+  <p>Self-hosted voice assistant. Local brain, local voice.</p>
+---
+<h3>[+] Short summary:</h3>
+<p>HERMES (Holistic Emotive Reasoning &amp; Multifunction Execution System) is a voice assistant that runs on my own machine. Say "Hermes" or hold Space, ask your question, and he answers aloud - thinking with a local Ollama model, speaking with a local Piper voice. No cloud language model, no API key.</p>
+<p>It started in August 2026 as a wake-word chatbot with an animated eye. Since then it has grown into a household assistant: HERMES recognises people by their voice, remembers things, keeps reminders and lists, reads the calendar and switches the lights through Home Assistant.</p>
 
-<section>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-    <h1 class="typewriter" id="welcome-text">HERMES VOICE ASSISTANT</h1>
-    <p>Fully local, voice-activated AI chatbot.<br></p>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-</section>
-<br>
+<h3>[+] Problem:</h3>
+<p>The big cloud voice assistants are convenient, but your speech and context get sent to somebody else's servers. For a DevSecOps mindset that's a non-starter. I wanted an assistant whose brain, voice and memory all run on my own hardware - and that only talks to the internet when I ask for something that lives there, like the weather.</p>
 
-<section>
-    <div class="project-card">
-        <h2>BT-CHATBOT - HERMES Voice Assistant</h2>
-        <br>
-        <p>┬</p>
-        <p>| STATUS: RUNNING </p>
-        <p>┴</p>
-        <br>
-        <p>[+] Short summary:</p>
-        <br>
-        <p>HERMES is a voice-activated AI chatbot that lives in your web browser. Say the wake word, ask your question, and it thinks and answers aloud. Everything runs in a single Docker container: a Go backend, a local Ollama model, and a Piper text-to-speech voice. No API keys, nothing leaves the machine.</p>
-        <br>
-        <p>[+] Problem:</p>
-        <br>
-        <p>The big cloud voice assistants are convenient, but your speech and context get sent to somebody else's servers. For a DevSecOps mindset that's a non-starter. I wanted a voice assistant that is fully local - wake word, speech recognition, LLM and text-to-speech all running on my own hardware.</p>
-        <br>
-        <p>[+] Solution:</p>
-        <br>
-        <p>HERMES - built in Go, containerized with Docker Compose, and reachable at <a href="http://localhost:8080">http://localhost:8080</a>. This is the stack:</p>
-        <p>┬</p>
-        <p>├─ Go backend     - chat proxy, local knowledge base, Piper TTS, settings API</p>
-        <p>├─ Ollama         - local LLM (qwen3.5), nothing leaves the machine</p>
-        <p>├─ Piper TTS      - local voice model (BT7274) bundled in the container</p>
-        <p>├─ Web UI         - chat frontend + animated visor eye with reactive states</p>
-        <p>├─ Wake word      - "Hermes" via browser speech recognition</p>
-        <p>└─ Docker compose - one container, docker compose up -d --build</p>
-        <br>
-        <p>The animated visor eye in the center of the page reflects the state: idle drift, awaiting your call, scanning while the answer streams, pulsing while it speaks, and jittering when something fails. It pauses listening while talking, so it never hears itself.</p>
-        <br>
-        <p>[+] Lessons learned:</p>
-        <br>
-        <p>The backend first checks a small built-in knowledge base for greetings and common phrases; only if there's no local match does it call the local Ollama model and stream the response. That keeps instant answers offline and snappy. Reaching the host Ollama from inside the container via host.docker.internal was the one gotcha worth remembering.</p>
-        <br>
-        <div class="row end">
-            <a class="button" href="https://github.com/S-I-M-K-O/BT-CHATBOT" target="_blank" rel="noopener">[ OPEN REPO ]</a>
-            <a class="button" href="../projects.html">&lt; BACK TO PROJECTS</a>
-        </div>
-    </div>
-</section>
+<h3>[+] Solution:</h3>
+<p>The stack:</p>
+<ul class="tree">
+    <li>Go backend      - standard library only, one internal package</li>
+    <li>Ollama          - local LLM (qwen3.5) + embeddinggemma for memory search</li>
+    <li>Piper TTS       - local voices: BT-7274 (EN + DE), Scorch, PDA, JARVIS</li>
+    <li>Web UI          - plain JavaScript, no build step, animated mechanical eye</li>
+    <li>Voice ID        - voiceprints computed in the browser</li>
+    <li>Home Assistant  - lights, heating, blinds via a dedicated HA user</li>
+    <li>Docker compose  - unprivileged, read-only container on loopback</li>
+</ul>
+<p>What he can do:</p>
+<ul class="tree">
+    <li>Wake word or push-to-talk, in German and English - the voice picks the language</li>
+    <li>Weather, time and news, answered locally with short fixed sentences</li>
+    <li>Reminders, timers and lists, with a phone page for the family</li>
+    <li>Memory per person or for the household</li>
+    <li>Morning briefing, Google Calendar and check-ins</li>
+    <li>Questions about your documents and summaries of linked articles</li>
+    <li>Image search on Wikimedia Commons</li>
+</ul>
+<p>Every message runs through one pipeline, and the first step that can answer wins: a pending question or fixed command, small talk, the local tool router, weather/time/news, image search - and only then the local Ollama model with your private context.</p>
 
-<footer>
-    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
-</footer>
+<h3>[+] Security &amp; privacy:</h3>
+<p>Chat, voice output, voice ID, memories, reminders, lists and documents stay on the machine. A few things leave it on purpose: Google speech recognition (on by default, switchable to on-device), the city name for the weather, the topic for news and the search words for images. History, names and memories never go along - a privacy test checks this against fake services.</p>
+<ul class="tree">
+    <li>Bound to 127.0.0.1; LAN access only with a token, scoped tokens for family phones</li>
+    <li>Host and origin checks against DNS rebinding and cross-site requests</li>
+    <li>Tools only run from your own sentence, never from a web page or document</li>
+    <li>After reading a page or document, the next answer gets no personal context</li>
+    <li>Who is speaking decides what he may do; guests never touch personal data</li>
+    <li>Doors, locks and alarms are always refused before anything is sent</li>
+    <li>Read-a-link refuses local and private addresses, also after redirects</li>
+    <li>Runtime data written atomically with mode 0600</li>
+</ul>
 
-</body>
-</html>
+<h3>[+] Lessons learned:</h3>
+<p>Answer locally whenever possible. The backend first checks a small built-in knowledge base and the tool router; only if nothing matches does the local model get the question. In November I dropped the cloud model (Mistral) completely: weather, time and news now come straight from the source as fixed sentences - faster, and nothing personal leaves the house.</p>
+<p>Once an assistant reads web pages and documents and also knows your memories, prompt injection stops being theory. Keeping untrusted text and personal context strictly apart - and only acting on what you actually said - shaped most of the later design.</p>
+<p>And the evergreen gotcha: reaching the host Ollama from inside the container via host.docker.internal.</p>

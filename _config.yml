@@ -1,0 +1,31 @@
+title: SIMKO
+tagline: DevSecOps Hub
+description: Szymon Scherb (SIMKO) - DevSecOps engineer. Projects, resume and how to get in touch.
+author: Szymon Scherb
+lang: en
+url: https://s-i-m-k-o.github.io
+baseurl: ""
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /img/simko-logo-og.jpg
+  - scope:
+      path: "projects"
+    values:
+      layout: project
+      nav: projects
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - compose.yaml
+  - vendor
+  - img/simko-logo.png

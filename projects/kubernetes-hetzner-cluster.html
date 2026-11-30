@@ -1,89 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KUBERNETES CLUSTER | PROJECTS</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/x-icon" href="../img/logo.svg">
-    <link rel="canonical" href="https://s-i-m-k-o.github.io/web-app/projects/kubernetes-hetzner-cluster.html">
-    <meta name="theme-color" content="#000">
-    <meta name="description" content="Kubernetes cluster creation with Kubespray on Hetzner Cloud - project write-up by SIMKO.">
-    <meta property="og:title" content="Kubernetes Cluster with Kubespray - SIMKO">
-    <meta property="og:description" content="Kubernetes cluster creation with Kubespray on Hetzner Cloud - project write-up by SIMKO.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://s-i-m-k-o.github.io/web-app/projects/kubernetes-hetzner-cluster.html">
-    <meta property="og:image" content="https://s-i-m-k-o.github.io/web-app/img/simko-logo-og.jpg">
-</head>
-<body>
-<header>
-    <div class="header-left">
-        <a href="../index.html"><img src="../img/logo.svg" alt="Logo"></a>
-        <div class="header-text">
-            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
-            <p class="site-subtitle">aka SIMKO</p>
-        </div>
-    </div>
-    <nav>
-        <a href="../index.html">HOME</a>
-        <a href="../resume.html">RESUME</a>
-        <a href="../projects.html" class="active" aria-current="page">PROJECTS</a>
-        <a href="../contact.html">CONTACT</a>
-    </nav>
-</header>
+---
+title: Kubernetes Cluster with Kubespray
+list_title: Kubernetes Cluster Creation with Kubespray
+card_title: Kubernetes Cluster Creation with Kubespray
+heading: KUBERNETES CLUSTER CREATION
+description: Kubernetes cluster creation with Kubespray on Hetzner Cloud - project write-up by SIMKO.
+status: DONE
+started: 2024-10-16
+last_modified_at: 2024-10-16
+intro: |
+  <p>Kubespray on Hetzner Cloud.</p>
+---
+<h3>[+] Short summary:</h3>
+<p>Developed and implemented a Terraform/GitLab CI/CD pipeline to automatically deploy a Hetzner server cluster, with a fully bootstrapped Kubernetes cluster using Kubespray.</p>
 
-<section>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-    <h1 class="typewriter" id="welcome-text">KUBERNETES CLUSTER CREATION</h1>
-    <p>Kubespray on Hetzner Cloud.<br></p>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-</section>
-<br>
+<h3>[+] Problem:</h3>
+<p>So Kubernetes clusters out of the box - sounds super cool. But if you want to do it on your own there are not so many good working solutions.</p>
+<p>On top of that, if you want to use the Hetzner Cloud - mostly for financial reasons - there are almost no solutions.</p>
 
-<section>
-    <div class="project-card">
-        <h2>Kubernetes Cluster Creation with Kubespray</h2>
-        <br>
-        <p>┬</p>
-        <p>| 16. OCT 2024 </p>
-        <p>┴</p>
-        <br>
-        <p>[+] Short summary:</p>
-        <br>
-        <p>Developed and implemented a Terraform/GitLab CI/CD pipeline to automatically deploy a Hetzner server cluster, with a fully bootstrapped Kubernetes cluster using Kubespray.</p>
-        <br>
-        <p>[+] Problem:</p>
-        <br>
-        <p>So Kubernetes clusters out of the box - sounds super cool. But if you want to do it on your own there are not so many good working solutions.</p>
-        <p>Additionally to this if you want to use the Hetzner Cloud because, of financial purposes mostly, there are almost no solutions.</p>
-        <br>
-        <p>[+] Solution:</p>
-        <br>
-        <p>But here comes KUBESPRAY. Making our (or at least my) lives better.</p>
-        <p>So as a DevOps I wanted to try this out and have created a Project for testing.</p>
-        <br>
-        <p>My goal was to create a cool cluster setup with terraform Gitlab-CI/CD-Pipelines and Kubespray and let it run on the Hetzner Cloud.</p>
-        <p>So the first thing that was important was to create the necessary terraform files.</p>
-        <p>┬</p>
-        <p>├─ provider.tf   </p>
-        <p>├─ backend.tf    </p>
-        <p>├─ main.tf       </p>
-        <p>├─ variables.tf  </p>
-        <p>└─ outputs.tf    </p>
-        <br>
-        <p>I think the thing that was hardest was to get used to the hetzner terraform provider.<br>
-        Regarding the fact that it is not used by many people, I understand that it is a little bit unsophisticated. The good news is: You'll get used to it.</p>
-        <p>The outputs file gives us the IP addresses of the nodes, so we can connect to them and access the master node.</p>
-        <br>
-        <div class="row end">
-            <a class="button" href="../projects.html">&lt; BACK TO PROJECTS</a>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
-</footer>
-
-</body>
-</html>
+<h3>[+] Solution:</h3>
+<p>But here comes KUBESPRAY. Making our (or at least my) lives better.</p>
+<p>So as a DevOps engineer I wanted to try this out and created a project for testing.</p>
+<p>My goal was to create a cool cluster setup with Terraform, GitLab CI/CD pipelines and Kubespray and let it run on the Hetzner Cloud.</p>
+<p>So the first important step was to create the necessary Terraform files:</p>
+<ul class="tree">
+    <li>provider.tf</li>
+    <li>backend.tf</li>
+    <li>main.tf</li>
+    <li>variables.tf</li>
+    <li>outputs.tf</li>
+</ul>
+<p>I think the hardest thing was getting used to the Hetzner Terraform provider.<br>
+Since it is not used by many people, I understand that it is a little bit unsophisticated. The good news is: you'll get used to it.</p>
+<p>The outputs file gives us the IP addresses of the nodes, so we can connect to them and access the master node.</p>

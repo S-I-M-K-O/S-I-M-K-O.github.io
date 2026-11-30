@@ -1,0 +1,17 @@
+{%- comment -%}
+  Lists all pages in projects/: running projects first, then the rest newest first.
+  Pass limit=N to show only the first N entries.
+{%- endcomment -%}
+{%- assign all = site.pages | where: "dir", "/projects/" -%}
+{%- assign running = all | where: "status", "RUNNING" | sort: "started" | reverse -%}
+{%- assign finished = all | where_exp: "p", "p.status != 'RUNNING'" | sort: "started" | reverse -%}
+{%- assign projects = running | concat: finished -%}
+{%- assign limit = include.limit | default: projects.size -%}
+<ul class="project-list">
+    {%- for p in projects limit: limit %}
+    <li class="project-item">
+        <span>[+] {{ p.list_title | default: p.title }} <i>({% if p.started %}{{ p.started | date: "%b %Y" | upcase }} · {% endif %}{{ p.status }})</i></span>
+        <a class="button" href="{{ p.url | relative_url }}">[ VIEW ]</a>
+    </li>
+    {%- endfor %}
+</ul>
