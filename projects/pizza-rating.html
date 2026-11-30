@@ -1,90 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZZA RATING | PROJECTS</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/x-icon" href="../img/logo.svg">
-    <link rel="canonical" href="https://s-i-m-k-o.github.io/web-app/projects/pizza-rating.html">
-    <meta name="theme-color" content="#000">
-    <meta name="description" content="Pizza Rating - a LAN pizza rating page for DND sessions with Go backend, real-time updates and Docker - project write-up by SIMKO.">
-    <meta property="og:title" content="Pizza Rating - SIMKO">
-    <meta property="og:description" content="Pizza Rating - a LAN pizza rating page for DND sessions with Go backend, real-time updates and Docker - project write-up by SIMKO.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://s-i-m-k-o.github.io/web-app/projects/pizza-rating.html">
-    <meta property="og:image" content="https://s-i-m-k-o.github.io/web-app/img/simko-logo-og.jpg">
-</head>
-<body>
-<header>
-    <div class="header-left">
-        <a href="../index.html"><img src="../img/logo.svg" alt="Logo"></a>
-        <div class="header-text">
-            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
-            <p class="site-subtitle">aka SIMKO</p>
-        </div>
-    </div>
-    <nav>
-        <a href="../index.html">HOME</a>
-        <a href="../resume.html">RESUME</a>
-        <a href="../projects.html" class="active" aria-current="page">PROJECTS</a>
-        <a href="../contact.html">CONTACT</a>
-    </nav>
-</header>
+---
+title: Cheesy Critics
+list_title: Cheesy Critics (Pizza Rating)
+card_title: Cheesy Critics - Pizza Rating
+description: Cheesy Critics - our group's pizzeria leaderboard with Go backend, PIN sign-in, cities, photos and Docker - project write-up by SIMKO.
+status: DONE
+started: 2026-03-01
+last_modified_at: 2026-11-27
+repo: https://github.com/S-I-M-K-O/pizza-rating
+intro: |
+  <p>Settling the pizza debate, one DND session at a time.</p>
+---
+<h3>[+] Short summary:</h3>
+<p>For our DND sessions we needed a shared pizza rating page. Every game night ends in the same debate about which pizzeria actually delivers, so I built a simple page the whole group can use from their phones - everyone rates the pizza, the page keeps the score.</p>
+<p>In November 2026 it got a big upgrade and a new name: Cheesy Critics. It now has sign-in, cities, photos, admins and a lot of small comfort features.</p>
 
-<section>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-    <h1 class="typewriter" id="welcome-text">PIZZA RATING</h1>
-    <p>Settling the pizza debate, one DND session at a time.<br></p>
-    <p class="ascii-divider">+----------------------------------------------------------------------------------------</p>
-</section>
-<br>
+<h3>[+] Problem:</h3>
+<p>Game night, everyone hungry, nobody can remember which pizzeria was actually good last time. Opinions are loud, memories are short, and the group always ends up ordering from the same place out of habit.</p>
+<p>Once the whole group used it, a plain form wasn't enough anymore: anyone could rate in someone else's name, and pizzerias from different cities ended up on the same board.</p>
 
-<section>
-    <div class="project-card">
-        <h2>Pizza Rating</h2>
-        <br>
-        <p>┬</p>
-        <p>| STATUS: DONE </p>
-        <p>| LAST UPDATE: MAY 2026 </p>
-        <p>┴</p>
-        <br>
-        <p>[+] Short summary:</p>
-        <br>
-        <p>For our DND sessions we needed a shared pizza rating page. Every game night ends in the same debate about which pizzeria actually delivers, so I built a simple page the whole group can use from their phones - everyone rates the pizza, the page keeps the score.</p>
-        <br>
-        <p>[+] Problem:</p>
-        <br>
-        <p>Game night, everyone hungry, nobody can remember which pizzeria was actually good last time. Opinions are loud, memories are short, and the group always ends up ordering from the same place out of habit.</p>
-        <br>
-        <p>[+] Solution:</p>
-        <br>
-        <p>A small app that runs on the LAN and is reachable from every phone in the room. The stack:</p>
-        <p>┬</p>
-        <p>├─ Go backend       - HTTP API, serves ratings from data.json</p>
-        <p>├─ data.json        - persistent storage backed by a Docker volume</p>
-        <p>├─ Plain HTML/CSS/JS - mobile-first frontend, no framework</p>
-        <p>├─ Real-time updates - new ratings appear on every device instantly</p>
-        <p>├─ Smart sorting     - pizzerias ranked by highest score</p>
-        <p>└─ docker compose    - one command, up and running</p>
-        <br>
-        <p>Rate a pizzeria from 1 to 6, drop an optional comment, and the list re-sorts itself on the fly. Duplicate pizzeria names get normalized automatically, so "Pizza  Napoletana" and "pizza napoletana" don't split the votes.</p>
-        <br>
-        <p>[+] Lessons learned:</p>
-        <br>
-        <p>Keep it boring and it just works. A Go server, a JSON file and a bit of plain JavaScript covered everything the group needed - no database, no frontend framework, no over-engineering. The data outlives the sessions because it persists in a Docker volume.</p>
-        <p>Next time I would add live-update via WebSockets instead of polling, so a new rating appears even on a phone sitting in another room while the game is still running.</p>
-        <br>
-        <div class="row end">
-            <a class="button" href="https://github.com/S-I-M-K-O/pizza-rating" target="_blank" rel="noopener">[ OPEN REPO ]</a>
-            <a class="button" href="../projects.html">&lt; BACK TO PROJECTS</a>
-        </div>
-    </div>
-</section>
+<h3>[+] Solution:</h3>
+<p>A small app that runs on the LAN and is reachable from every phone in the room. The stack:</p>
+<ul class="tree">
+    <li>Go backend         - HTTP API: ratings, accounts, photos, CSV export</li>
+    <li>nginx frontend     - serves the UI, forwards /api to the backend</li>
+    <li>Plain HTML/CSS/JS  - mobile-first, three themes: Tavern, Pizza box, Neon</li>
+    <li>JSON files         - data.json + users.json on a mounted volume</li>
+    <li>config.json        - port, PIN rules, admins, allowed origins</li>
+    <li>Taskfile           - up, logs, backup, check (gofmt, go vet, race tests)</li>
+</ul>
+<p>Rate a pizzeria from 1 to 6 and drop an optional comment. Each person has one rating per pizzeria and can edit or delete it at any time. The best pizzeria of the city gets a big card with its photo on top. Every pizzeria has an address, price level, opening hours, tags and a map link. There is a personal "want to try" list, search and filters, and a CSV export of everything.</p>
+<p>Duplicate pizzeria names still get normalized automatically, so "Pizza  Napoletana" and "pizza napoletana" don't split the votes - and admins can rename or merge whatever slips through.</p>
 
-<footer>
-    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
-</footer>
+<h3>[+] Security:</h3>
+<p>It's a hobby app for friends, but it holds real names and comments, so it got the same treatment as anything else:</p>
+<ul class="tree">
+    <li>Name + PIN sign-in: nobody can rate in someone else's name</li>
+    <li>PINs stored as salted PBKDF2 hashes, sign-in tokens as SHA-256 hashes</li>
+    <li>5 wrong PINs lock a name for 30 seconds</li>
+    <li>Backend only on 127.0.0.1 - the LAN only reaches nginx</li>
+    <li>Strict config: an unknown key stops the backend instead of being ignored</li>
+    <li>Atomic writes; a broken data file stops the start instead of being overwritten</li>
+    <li>No third parties: fonts are bundled, nothing loads from outside</li>
+</ul>
 
-</body>
-</html>
+<h3>[+] Lessons learned:</h3>
+<p>Keep it boring and it just works. A Go server, a JSON file and a bit of plain JavaScript covered everything the group needed - no database, no frontend framework, no over-engineering. The data outlives the sessions because it persists in a Docker volume.</p>
+<p>Adding accounts to an app that already has data is the tricky part. Every existing reviewer got an account with the PIN 0000 that must be changed on first sign-in - done exactly once, and 0000 is never accepted as a new PIN.</p>
+<p>Still on the list: live updates via WebSockets. Right now the board refreshes after your own actions and on reload, so a new rating from the other end of the table only shows up when you refresh.</p>

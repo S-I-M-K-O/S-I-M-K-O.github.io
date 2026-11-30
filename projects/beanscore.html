@@ -1,0 +1,50 @@
+---
+title: BeanScore
+list_title: BeanScore - Café Rating
+card_title: BeanScore - Café Rating
+description: BeanScore - rate the cafés in your city. Dependency-free Node.js server, vanilla JS frontend and a JSON file as database - project write-up by SIMKO.
+status: RUNNING
+started: 2026-11-30
+repo: https://github.com/S-I-M-K-O/BeanScore
+intro: |
+  <p>Rate the cafés in your city, one bean at a time.</p>
+---
+<h3>[+] Short summary:</h3>
+<p>BeanScore is a small local web app for rating cafés. Every café gets 1 to 5 beans in four categories - coffee, vibe, service and value - and the leaderboard shows who brews it best. It's a Node.js server with zero dependencies, a vanilla JS frontend and a single JSON file as its database. It runs directly with Node or as a Docker container.</p>
+
+<h3>[+] Problem:</h3>
+<p>"Let's grab a coffee" - and then the same discussion every time: where was the flat white actually good, which place has space to sit, and which one was just overpriced? A single star rating doesn't answer that. A café can have great coffee and a terrible vibe.</p>
+
+<h3>[+] Solution:</h3>
+<p>The stack:</p>
+<ul class="tree">
+    <li>Node.js server  - JSON API + static files, no npm install needed</li>
+    <li>Vanilla JS      - frontend without a framework or build step</li>
+    <li>db.json         - the whole database, written atomically</li>
+    <li>node:test       - API test suite, 20 tests in about a second</li>
+    <li>Taskfile        - start, stop, logs, backup, docker:up / docker:down</li>
+    <li>Docker          - node:22-alpine, runs as non-root, with a healthcheck</li>
+</ul>
+<p>What it can do:</p>
+<ul class="tree">
+    <li>Cafés with address, price level, opening hours, tags and a map link</li>
+    <li>Ratings in four categories, one review per person and café</li>
+    <li>Leaderboard with rank, category bars, search, filters and sorting</li>
+    <li>Photos per café - shrunk in the browser before upload</li>
+    <li>Personal "want to try" list and a city switch per browser</li>
+    <li>Safe deleting: undo button and a 30-day trash</li>
+    <li>CSV export of cafés and reviews</li>
+    <li>Four styles: Neon Grid, Espresso, Latte - and Terminal, of course</li>
+</ul>
+
+<h3>[+] Security:</h3>
+<ul class="tree">
+    <li>Name + PIN sign-in before rating; a name is protected once claimed</li>
+    <li>PINs stored as salted scrypt hashes, compared in constant time</li>
+    <li>5 wrong PINs lock a name for 30 seconds</li>
+    <li>Only the person who added a café can delete it</li>
+    <li>No third parties: fonts are bundled, nothing loads from the internet</li>
+</ul>
+
+<h3>[+] Status:</h3>
+<p>Freshly started and still brewing. It's the sibling of <a href="{{ '/projects/pizza-rating.html' | relative_url }}">Cheesy Critics</a>: same idea, but for coffee. This time it uses Node instead of Go, and multi-category ratings instead of a single score.</p>

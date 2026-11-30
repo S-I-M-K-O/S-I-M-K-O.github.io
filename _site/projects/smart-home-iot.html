@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<meta name="theme-color" content="#000">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Smart Home IoT System | SIMKO</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Smart Home IoT System" />
+<meta name="author" content="Szymon Scherb" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Self-built, local-first smart home IoT system with MQTT, ESP32 and Home Assistant - project write-up by SIMKO." />
+<meta name="twitter:description" property="og:description" content="Self-built, local-first smart home IoT system with MQTT, ESP32 and Home Assistant - project write-up by SIMKO." />
+<link rel="canonical" href="http://0.0.0.0:4000/projects/smart-home-iot.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/projects/smart-home-iot.html" />
+<meta property="og:site_name" content="SIMKO" />
+<meta property="og:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta name="twitter:title" content="Smart Home IoT System" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Szymon Scherb"},"dateModified":"2025-12-01T00:00:00+00:00","description":"Self-built, local-first smart home IoT system with MQTT, ESP32 and Home Assistant - project write-up by SIMKO.","headline":"Smart Home IoT System","image":"http://0.0.0.0:4000/img/simko-logo-og.jpg","url":"http://0.0.0.0:4000/projects/smart-home-iot.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <a href="/"><img src="/img/logo.svg" alt="SIMKO - home"></a>
+        <div class="header-text">
+            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
+            <p class="site-subtitle">aka SIMKO</p>
+        </div>
+    </div>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/resume.html">RESUME</a>
+        <a href="/projects.html" class="active">PROJECTS</a>
+        <a href="/contact.html">CONTACT</a>
+    </nav>
+</header>
+
+
+<main>
+<section>
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+    <h1 class="typewriter">SMART HOME IOT SYSTEM</h1>
+    <p>IoT, the geeky way.</p>
+
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+</section>
+
+<section>
+    <div class="project-card">
+        <h2>Smart Home IoT System</h2>
+        <ul class="tree">
+            <li>STATUS: DONE</li>
+            <li>STARTED: DEC 2025</li>
+        </ul>
+
+        <h3>[+] Short summary:</h3>
+<p>A self-built IoT system for the home. Sensors, actuators and automations fully under my control - local-first, no vendor cloud accounts, no guessing what happens to my data.</p>
+
+<h3>[+] Problem:</h3>
+<p>Most smart home gadgets only work through their vendor app and their cloud. If the vendor dies or the internet is down, a "smart" light becomes a dumb light. And all the data about my daily life flows through third-party services.</p>
+
+<h3>[+] Solution:</h3>
+<p>The whole system runs on local hardware with standard protocols. Components:</p>
+<ul class="tree">
+    <li>Home Assistant   - central automation engine</li>
+    <li>Mosquitto MQTT   - message broker for all devices</li>
+    <li>ESP32 nodes      - sensor boards (temp, humidity, presence)</li>
+    <li>Zigbee2MQTT      - bridge for Zigbee sensors and switches</li>
+    <li>Node-RED         - automation flows</li>
+    <li>Grafana + Influx - time-series data and dashboards</li>
+</ul>
+<p>Everything is containerized on a small server in the rack and YAML-defined, so the whole config lives in git. A broken thing just gets restored from git instead of being clicked back together.</p>
+
+<h3>[+] Lessons learned:</h3>
+<p>MQTT as the single message bus pays off. Adding a new device is just a topic and a node - no vendor lock-in. The biggest gotcha was Zigbee interference with WiFi (2.4 GHz), solved by splitting the channels.</p>
+<p>Hardware-side: ESP32 boards are cheap and reliable enough for a hobby setup. Blackouts can wake them up in a weird state, so every node re-registers itself on boot instead of assuming a stable world.</p>
+
+
+        <div class="row end">
+            <a class="button" href="/projects.html">&lt; BACK TO PROJECTS</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
+</footer>
+
+</body>
+</html>

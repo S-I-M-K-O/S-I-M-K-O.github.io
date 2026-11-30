@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/img/logo.svg' | relative_url }}">
+<meta name="theme-color" content="#000">
+{% seo %}
+</head>
+<body>
+
+{% include header.html %}
+
+<main>
+<section>
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+    {%- if page.prompt %}
+    <p class="prompt">{{ page.prompt }}</p>
+    {%- endif %}
+    <h1{% unless page.no_typewriter %} class="typewriter"{% endunless %}>{{ page.heading | default: page.title | upcase }}</h1>
+    {{ page.intro }}
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+</section>
+
+{{ content }}
+</main>
+
+<footer>
+    <p>&copy; {{ site.time | date: '%Y' }} SIMKO. <br>All rights reserved.</p>
+</footer>
+
+</body>
+</html>

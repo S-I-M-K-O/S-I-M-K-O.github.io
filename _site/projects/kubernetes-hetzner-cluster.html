@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<meta name="theme-color" content="#000">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Kubernetes Cluster with Kubespray | SIMKO</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Kubernetes Cluster with Kubespray" />
+<meta name="author" content="Szymon Scherb" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Kubernetes cluster creation with Kubespray on Hetzner Cloud - project write-up by SIMKO." />
+<meta name="twitter:description" property="og:description" content="Kubernetes cluster creation with Kubespray on Hetzner Cloud - project write-up by SIMKO." />
+<link rel="canonical" href="http://0.0.0.0:4000/projects/kubernetes-hetzner-cluster.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/projects/kubernetes-hetzner-cluster.html" />
+<meta property="og:site_name" content="SIMKO" />
+<meta property="og:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://0.0.0.0:4000/img/simko-logo-og.jpg" />
+<meta name="twitter:title" content="Kubernetes Cluster with Kubespray" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Szymon Scherb"},"dateModified":"2024-10-16T00:00:00+00:00","description":"Kubernetes cluster creation with Kubespray on Hetzner Cloud - project write-up by SIMKO.","headline":"Kubernetes Cluster with Kubespray","image":"http://0.0.0.0:4000/img/simko-logo-og.jpg","url":"http://0.0.0.0:4000/projects/kubernetes-hetzner-cluster.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <a href="/"><img src="/img/logo.svg" alt="SIMKO - home"></a>
+        <div class="header-text">
+            <p class="site-title">&lt;SZYMON_SCHERB/&gt;</p>
+            <p class="site-subtitle">aka SIMKO</p>
+        </div>
+    </div>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/resume.html">RESUME</a>
+        <a href="/projects.html" class="active">PROJECTS</a>
+        <a href="/contact.html">CONTACT</a>
+    </nav>
+</header>
+
+
+<main>
+<section>
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+    <h1 class="typewriter">KUBERNETES CLUSTER CREATION</h1>
+    <p>Kubespray on Hetzner Cloud.</p>
+
+    <p class="ascii-divider" aria-hidden="true">+----------------------------------------------------------------------------------------</p>
+</section>
+
+<section>
+    <div class="project-card">
+        <h2>Kubernetes Cluster Creation with Kubespray</h2>
+        <ul class="tree">
+            <li>STATUS: DONE</li>
+            <li>STARTED: OCT 2024</li>
+        </ul>
+
+        <h3>[+] Short summary:</h3>
+<p>Developed and implemented a Terraform/GitLab CI/CD pipeline to automatically deploy a Hetzner server cluster, with a fully bootstrapped Kubernetes cluster using Kubespray.</p>
+
+<h3>[+] Problem:</h3>
+<p>So Kubernetes clusters out of the box - sounds super cool. But if you want to do it on your own there are not so many good working solutions.</p>
+<p>On top of that, if you want to use the Hetzner Cloud - mostly for financial reasons - there are almost no solutions.</p>
+
+<h3>[+] Solution:</h3>
+<p>But here comes KUBESPRAY. Making our (or at least my) lives better.</p>
+<p>So as a DevOps engineer I wanted to try this out and created a project for testing.</p>
+<p>My goal was to create a cool cluster setup with Terraform, GitLab CI/CD pipelines and Kubespray and let it run on the Hetzner Cloud.</p>
+<p>So the first important step was to create the necessary Terraform files:</p>
+<ul class="tree">
+    <li>provider.tf</li>
+    <li>backend.tf</li>
+    <li>main.tf</li>
+    <li>variables.tf</li>
+    <li>outputs.tf</li>
+</ul>
+<p>I think the hardest thing was getting used to the Hetzner Terraform provider.<br>
+Since it is not used by many people, I understand that it is a little bit unsophisticated. The good news is: you'll get used to it.</p>
+<p>The outputs file gives us the IP addresses of the nodes, so we can connect to them and access the master node.</p>
+
+
+        <div class="row end">
+            <a class="button" href="/projects.html">&lt; BACK TO PROJECTS</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 SIMKO. <br>All rights reserved.</p>
+</footer>
+
+</body>
+</html>

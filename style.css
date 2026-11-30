@@ -36,6 +36,16 @@ img {
     height: auto;
 }
 
+/* paragraphs carry their own spacing - no <br> spacers in the markup */
+p {
+    margin: 0 0 1rem 0;
+}
+
+code {
+    font-family: inherit;
+    color: #ffff66;
+}
+
 /* Geeky touch: green text selection */
 ::selection {
     background: #00ff66;
@@ -128,17 +138,21 @@ nav a.active {
     text-decoration: underline;
 }
 
-/* Typing effect with disappearing cursor */
+/* Typing effect with blinking cursor.
+   max-width grows to the section width, but the heading is only as wide as its
+   text, so the cursor stops right after the last character and every heading
+   types at the same speed regardless of its length. */
 .typewriter {
     overflow: hidden;
     border-right: .15em solid #00ff66;
     white-space: nowrap;
     display: inline-block;
-    animation: typing 3s steps(30, end), blink-caret .75s step-end infinite;
+    max-width: 100%;
+    animation: typing 4s steps(60, end), blink-caret .75s step-end infinite;
 }
 @keyframes typing {
-    from { width: 0 }
-    to { width: 100% }
+    from { max-width: 0 }
+    to { max-width: 100% }
 }
 @keyframes blink-caret {
     from, to { border-color: transparent }
@@ -148,7 +162,7 @@ nav a.active {
 /* === SECTIONS === */
 section {
     max-width: 900px;
-    margin: 2rem auto;
+    margin: 2.5rem auto;
     padding: 1rem;
 }
 
@@ -188,6 +202,56 @@ h2 {
     margin-right: 0.4em;
 }
 
+/* === ASCII TREE ===
+   <ul class="tree"> draws the ┬ ├─ └─ branches in CSS, so screen readers
+   read a plain list instead of box-drawing characters.
+   li.label = "│TEXT" line, li.gap = empty "│" spacer, li.d2 / li.d3 = deeper branch. */
+.tree {
+    list-style: none;
+    margin: 0 0 1rem 0;
+    padding: 0;
+}
+.tree::before {
+    content: "┬";
+    content: "┬" / "";
+    display: block;
+}
+.tree li {
+    white-space: pre-wrap;
+}
+.tree li::before {
+    content: "├─ ";
+    content: "├─ " / "";
+}
+.tree li.d2::before {
+    content: "├── ";
+    content: "├── " / "";
+}
+.tree li.d3::before {
+    content: "├─── ";
+    content: "├─── " / "";
+}
+.tree li:last-child::before {
+    content: "└─ ";
+    content: "└─ " / "";
+}
+.tree li.d2:last-child::before {
+    content: "└── ";
+    content: "└── " / "";
+}
+.tree li.d3:last-child::before {
+    content: "└─── ";
+    content: "└─── " / "";
+}
+.tree li.label::before,
+.tree li.gap::before {
+    content: "│";
+    content: "│" / "";
+}
+.tree li .button {
+    margin-top: 0.3rem;
+}
+
 /* === LAYOUT HELPERS === */
 .row {
     display: flex;
@@ -209,8 +273,12 @@ h2 {
 .project-card h2 {
     font-size: 1.4rem;
 }
-.project-card p {
-    white-space: pre-wrap;
+.project-card h3 {
+    font-size: 1rem;
+    margin: 1.5rem 0 0.75rem 0;
+}
+.project-card .row {
+    margin-top: 1.5rem;
 }
 
 .project-list {
@@ -257,9 +325,8 @@ section.resume {
 .resume h3 {
     margin: 1.8rem 0 0.9rem 0;
 }
-.resume p {
-    margin: 0 0 0.45rem 0;
-    white-space: pre-wrap;
+.resume .tree {
+    line-height: 1.7;
 }
 
 /* === BUTTONS === */
@@ -298,6 +365,9 @@ footer {
     gap: 0.5rem;
     flex-wrap: wrap;
     background-color: #000;
+}
+footer p {
+    margin: 0;
 }
 
 /* === RESPONSIVE / MOBILE (readable mode) === */
@@ -357,7 +427,7 @@ footer {
     }
 
     section {
-        margin: 1.5rem auto;
+        margin: 1.75rem auto;
         padding: 0.75rem 1rem;
         width: 100%;
     }
@@ -372,7 +442,6 @@ footer {
         animation: none;
         white-space: normal;
         border-right: none;
-        width: 100%;
     }
 
     .row .button,
